@@ -21,10 +21,67 @@ tags:
 - name: Company Entities
 - name: Company Addresses
 - name: Customer Companies
+- name: DEP Organisations
 - name: Countries
 - name: Tags
 - name: Simulation
 paths:
+  /integration/tags/{id}/delivery-country-codes:
+    put:
+      tags:
+      - Tags
+      operationId: updateTagDeliveryCountryCodes
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTagDeliveryCountryCodesRequest"
+        required: true
+      responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "200":
+          description: OK
+          content: {}
+      x-mint:
+        href: /api-reference/tags/update-tag-delivery-country-codes
   /integration/users:
     post:
       tags:
@@ -40,9 +97,44 @@ paths:
               $ref: "#/components/schemas/CreateEmployeeRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
-          content: {}
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserResponse"
       x-mint:
         href: /api-reference/users/create-employee
   /integration/users/{id}/invite/resend:
@@ -58,6 +150,38 @@ paths:
           type: string
           format: uuid
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "204":
           description: No Content
       x-mint:
@@ -80,6 +204,38 @@ paths:
             schema:
               $ref: "#/components/schemas/ArchiveUserRequest"
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -113,7 +269,9 @@ paths:
       - name: sort
         in: query
         description: "Sorting criteria in the format: property,(asc|desc). Default\
-          \ sort order is ascending. Multiple sort criteria are supported."
+          \ sort order is ascending. Multiple sort criteria are supported. Supported\
+          \ properties: `firstName`, `lastName`, `email`, `createdAt`, `updatedAt`.\
+          \ Default when sort is not set: `createdAt,desc`."
         required: false
         schema:
           type: array
@@ -126,6 +284,38 @@ paths:
               $ref: "#/components/schemas/UsersQueryApiRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -159,7 +349,9 @@ paths:
       - name: sort
         in: query
         description: "Sorting criteria in the format: property,(asc|desc). Default\
-          \ sort order is ascending. Multiple sort criteria are supported."
+          \ sort order is ascending. Multiple sort criteria are supported. Supported\
+          \ properties: `equipment.name`, `createdAt`, `updatedAt`. Default when sort\
+          \ is not set: `equipment.name,asc`."
         required: false
         schema:
           type: array
@@ -174,6 +366,38 @@ paths:
               $ref: "#/components/schemas/UserEquipmentQueryRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -199,6 +423,38 @@ paths:
               $ref: "#/components/schemas/CreateUserEquipmentRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -216,6 +472,38 @@ paths:
         \ id and name are populated."
       operationId: getTags
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -237,6 +525,38 @@ paths:
               $ref: "#/components/schemas/CreateTagApiRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -264,6 +584,38 @@ paths:
               $ref: "#/components/schemas/TagUsersRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "204":
           description: No Content
       x-mint:
@@ -286,6 +638,38 @@ paths:
               $ref: "#/components/schemas/TagUsersRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "204":
           description: No Content
       x-mint:
@@ -309,6 +693,38 @@ paths:
               $ref: "#/components/schemas/TagEquipmentsRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "204":
           description: No Content
       x-mint:
@@ -331,6 +747,38 @@ paths:
               $ref: "#/components/schemas/TagEquipmentsRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "204":
           description: No Content
       x-mint:
@@ -347,6 +795,38 @@ paths:
               $ref: "#/components/schemas/CreateEquipmentRepairRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -373,6 +853,38 @@ paths:
               $ref: "#/components/schemas/EquipmentRepairSimulationRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -398,6 +910,38 @@ paths:
             schema:
               $ref: "#/components/schemas/EquipmentRepairDecisionRequest"
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -418,6 +962,38 @@ paths:
         schema:
           type: string
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -443,6 +1019,38 @@ paths:
             schema:
               $ref: "#/components/schemas/EquipmentRepairDecisionRequest"
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -476,7 +1084,8 @@ paths:
       - name: sort
         in: query
         description: "Sorting criteria in the format: property,(asc|desc). Default\
-          \ sort order is ascending. Multiple sort criteria are supported."
+          \ sort order is ascending. Multiple sort criteria are supported. Supported\
+          \ properties: `createdAt`, `updatedAt`. Default when sort is not set: `updatedAt,desc`."
         required: false
         schema:
           type: array
@@ -491,6 +1100,38 @@ paths:
               $ref: "#/components/schemas/EquipmentRepairQueryRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -511,6 +1152,38 @@ paths:
               $ref: "#/components/schemas/PricingRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -536,6 +1209,38 @@ paths:
               $ref: "#/components/schemas/CreateRedeploymentRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -562,6 +1267,38 @@ paths:
               $ref: "#/components/schemas/EquipmentRedeploymentSimulationRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -582,6 +1319,38 @@ paths:
         schema:
           type: string
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -615,7 +1384,8 @@ paths:
       - name: sort
         in: query
         description: "Sorting criteria in the format: property,(asc|desc). Default\
-          \ sort order is ascending. Multiple sort criteria are supported."
+          \ sort order is ascending. Multiple sort criteria are supported. Supported\
+          \ properties: `createdAt`, `updatedAt`. Default when sort is not set: `updatedAt,desc`."
         required: false
         schema:
           type: array
@@ -629,6 +1399,38 @@ paths:
             schema:
               $ref: "#/components/schemas/EquipmentRedeploymentQueryRequest"
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -658,6 +1460,38 @@ paths:
               $ref: "#/components/schemas/CreateOrderRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -684,6 +1518,38 @@ paths:
               $ref: "#/components/schemas/OrderSimulationRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -704,6 +1570,38 @@ paths:
         schema:
           type: string
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -737,7 +1635,8 @@ paths:
       - name: sort
         in: query
         description: "Sorting criteria in the format: property,(asc|desc). Default\
-          \ sort order is ascending. Multiple sort criteria are supported."
+          \ sort order is ascending. Multiple sort criteria are supported. Supported\
+          \ properties: `createdAt`, `updatedAt`. Default when sort is not set: `createdAt,desc`."
         required: false
         schema:
           type: array
@@ -751,6 +1650,38 @@ paths:
             schema:
               $ref: "#/components/schemas/OrderQueryRequest"
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -772,13 +1703,48 @@ paths:
           \ and `privateEmail`) is required whenever `offboardingEquipmentIds` or\
           \ `sellBackEquipmentIds` is non-empty. `companyEntityId` is required and\
           \ must reference an existing company entity when `sellBackEquipmentIds`\
-          \ is non-empty."
+          \ is non-empty. `includeWipeAndClean` defaults to `true`; `false` skips\
+          \ wipe and clean for the returned equipment. `equipmentPackagingRequested`\
+          \ defaults to `false`; `true` asks Tequipy to send packaging for the returned\
+          \ equipment."
         content:
           application/json:
             schema:
               $ref: "#/components/schemas/CreateOffboardingRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -805,6 +1771,38 @@ paths:
               $ref: "#/components/schemas/UserOffboardingSimulationRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -825,6 +1823,38 @@ paths:
         schema:
           type: string
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -858,7 +1888,8 @@ paths:
       - name: sort
         in: query
         description: "Sorting criteria in the format: property,(asc|desc). Default\
-          \ sort order is ascending. Multiple sort criteria are supported."
+          \ sort order is ascending. Multiple sort criteria are supported. Supported\
+          \ properties: `createdAt`, `updatedAt`. Default when sort is not set: `updatedAt,desc`."
         required: false
         schema:
           type: array
@@ -873,6 +1904,38 @@ paths:
               $ref: "#/components/schemas/OffboardingQueryRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -906,7 +1969,8 @@ paths:
       - name: sort
         in: query
         description: "Sorting criteria in the format: property,(asc|desc). Default\
-          \ sort order is ascending. Multiple sort criteria are supported."
+          \ sort order is ascending. Multiple sort criteria are supported. Supported\
+          \ properties: `createdAt`, `updatedAt`. Default when sort is not set: `createdAt,desc`."
         required: false
         schema:
           type: array
@@ -920,6 +1984,38 @@ paths:
             schema:
               $ref: "#/components/schemas/InvoiceQueryRequest"
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -955,7 +2051,9 @@ paths:
       - name: sort
         in: query
         description: "Sorting criteria in the format: property,(asc|desc). Default\
-          \ sort order is ascending. Multiple sort criteria are supported."
+          \ sort order is ascending. Multiple sort criteria are supported. Supported\
+          \ properties: `name`, `createdAt`, `estimatedPrice` (requires `countryCode`\
+          \ in the request). Default when sort is not set: `createdAt,desc`."
         required: false
         schema:
           type: array
@@ -970,6 +2068,38 @@ paths:
               $ref: "#/components/schemas/EquipmentQueryRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -978,6 +2108,112 @@ paths:
                 $ref: "#/components/schemas/PageEquipmentResponse"
       x-mint:
         href: /api-reference/equipments/query-equipments
+  /integration/dep-organisations:
+    get:
+      tags:
+      - DEP Organisations
+      operationId: getDepOrganisations
+      parameters:
+      - name: resellerCustomerCompanyId
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CompanyDepOrganisationResponse"
+      x-mint:
+        href: /api-reference/dep-organisations/get-dep-organisations
+    post:
+      tags:
+      - DEP Organisations
+      operationId: createDepOrganisation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCompanyDepOrganisationRequest"
+        required: true
+      responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CompanyDepOrganisationResponse"
+      x-mint:
+        href: /api-reference/dep-organisations/create-dep-organisation
   /integration/countries/query:
     post:
       tags:
@@ -990,6 +2226,38 @@ paths:
               $ref: "#/components/schemas/CountryQueryRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1025,7 +2293,8 @@ paths:
       - name: sort
         in: query
         description: "Sorting criteria in the format: property,(asc|desc). Default\
-          \ sort order is ascending. Multiple sort criteria are supported."
+          \ sort order is ascending. Multiple sort criteria are supported. Supported\
+          \ properties: `addressName`, `createdAt`, `updatedAt`."
         required: false
         schema:
           type: array
@@ -1038,6 +2307,38 @@ paths:
               $ref: "#/components/schemas/CompanyAddressQueryRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1054,15 +2355,51 @@ paths:
       requestBody:
         description: '`userId` is required unless `companyAddressId` is set — but
           `companyAddressId` is not usable via this integration API (API clients can
-          only create collections for a user). `pickUpDetails` is always required.
-          Selling back equipment (`sellBackEquipmentIds` non-empty) additionally requires
-          `companyEntityId` and a `pickUpDetails.countryCode` that supports sellback.'
+          only create collections for a user). `pickUpDetails` with `pickUpDetails.countryCode`
+          is always required. Selling back equipment (`sellBackEquipmentIds` non-empty)
+          additionally requires `companyEntityId` and a `pickUpDetails.countryCode`
+          that supports sellback. `includeWipeAndClean` defaults to `true`; `false`
+          skips wipe and clean for collected equipment. Sold back equipment is never
+          charged for it. `equipmentPackagingRequested` defaults to `false`; `true`
+          asks Tequipy to send packaging for the returned equipment.'
         content:
           application/json:
             schema:
               $ref: "#/components/schemas/EquipmentCollectionRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1089,6 +2426,38 @@ paths:
               $ref: "#/components/schemas/EquipmentCollectionSimulationRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1109,6 +2478,38 @@ paths:
         schema:
           type: string
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1142,7 +2543,8 @@ paths:
       - name: sort
         in: query
         description: "Sorting criteria in the format: property,(asc|desc). Default\
-          \ sort order is ascending. Multiple sort criteria are supported."
+          \ sort order is ascending. Multiple sort criteria are supported. Supported\
+          \ properties: `createdAt`, `updatedAt`. Default when sort is not set: `updatedAt,desc`."
         required: false
         schema:
           type: array
@@ -1157,6 +2559,38 @@ paths:
               $ref: "#/components/schemas/EquipmentCollectionQueryRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1178,6 +2612,38 @@ paths:
           type: string
           format: uuid
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1207,6 +2673,38 @@ paths:
               $ref: "#/components/schemas/UpdateUserRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1228,6 +2726,38 @@ paths:
           type: string
           format: uuid
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1254,6 +2784,38 @@ paths:
               $ref: "#/components/schemas/UpdateUserEquipmentRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1275,6 +2837,38 @@ paths:
           type: string
           format: uuid
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "204":
           description: No Content
       x-mint:
@@ -1297,6 +2891,38 @@ paths:
               $ref: "#/components/schemas/RenameTagRequest"
         required: true
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1327,6 +2953,38 @@ paths:
           - ACCESSORIES
           - HEADSET
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1347,6 +3005,38 @@ paths:
         \ customer companies for you."
       operationId: getResellerCustomerCompanies
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1369,6 +3059,38 @@ paths:
         schema:
           type: string
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1389,6 +3111,38 @@ paths:
         schema:
           type: string
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1409,6 +3163,38 @@ paths:
         schema:
           type: string
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1429,6 +3215,38 @@ paths:
         schema:
           type: string
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1450,6 +3268,38 @@ paths:
           type: string
           format: uuid
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1464,6 +3314,38 @@ paths:
       - Equipments
       operationId: listModelTypes
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1474,12 +3356,92 @@ paths:
                   type: string
       x-mint:
         href: /api-reference/equipments/list-model-types
+  /integration/dep-partners:
+    get:
+      tags:
+      - DEP Organisations
+      operationId: getDepPartners
+      responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DepPartnerResponse"
+      x-mint:
+        href: /api-reference/dep-organisations/get-dep-partners
   /integration/countries:
     get:
       tags:
       - Countries
       operationId: getCountries
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1516,13 +3478,46 @@ paths:
       - name: sort
         in: query
         description: "Sorting criteria in the format: property,(asc|desc). Default\
-          \ sort order is ascending. Multiple sort criteria are supported."
+          \ sort order is ascending. Multiple sort criteria are supported. Supported\
+          \ properties: `legalName`, `createdAt`, `updatedAt`."
         required: false
         schema:
           type: array
           items:
             type: string
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1544,6 +3539,38 @@ paths:
           type: string
           format: uuid
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1565,6 +3592,38 @@ paths:
           type: string
           format: uuid
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1585,6 +3644,38 @@ paths:
         schema:
           type: string
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "200":
           description: OK
           content:
@@ -1606,12 +3697,375 @@ paths:
           type: string
           format: uuid
       responses:
+        "413":
+          description: Content Too Large
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "422":
+          description: Unprocessable Content
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "404":
+          description: Not Found
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+        "400":
+          description: Bad Request
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
         "204":
           description: No Content
       x-mint:
         href: /api-reference/users/delete-company-entity
 components:
   schemas:
+    UpdateTagDeliveryCountryCodesRequest:
+      type: object
+      properties:
+        deliveryCountryCodes:
+          uniqueItems: true
+          type: array
+          items:
+            type: string
+            enum:
+            - UNDEFINED
+            - AC
+            - AD
+            - AE
+            - AF
+            - AG
+            - AI
+            - AL
+            - AM
+            - AN
+            - AO
+            - AQ
+            - AR
+            - AS
+            - AT
+            - AU
+            - AW
+            - AX
+            - AZ
+            - BA
+            - BB
+            - BD
+            - BE
+            - BF
+            - BG
+            - BH
+            - BI
+            - BJ
+            - BL
+            - BM
+            - BN
+            - BO
+            - BQ
+            - BR
+            - BS
+            - BT
+            - BU
+            - BV
+            - BW
+            - BY
+            - BZ
+            - CA
+            - CC
+            - CD
+            - CF
+            - CG
+            - CH
+            - CI
+            - CK
+            - CL
+            - CM
+            - CN
+            - CO
+            - CP
+            - CR
+            - CS
+            - CU
+            - CV
+            - CW
+            - CX
+            - CY
+            - CZ
+            - DE
+            - DG
+            - DJ
+            - DK
+            - DM
+            - DO
+            - DZ
+            - EA
+            - EC
+            - EE
+            - EG
+            - EH
+            - ER
+            - ES
+            - ET
+            - EU
+            - EZ
+            - FI
+            - FJ
+            - FK
+            - FM
+            - FO
+            - FR
+            - FX
+            - GA
+            - GB
+            - GD
+            - GE
+            - GF
+            - GG
+            - GH
+            - GI
+            - GL
+            - GM
+            - GN
+            - GP
+            - GQ
+            - GR
+            - GS
+            - GT
+            - GU
+            - GW
+            - GY
+            - HK
+            - HM
+            - HN
+            - HR
+            - HT
+            - HU
+            - IC
+            - ID
+            - IE
+            - IL
+            - IM
+            - IN
+            - IO
+            - IQ
+            - IR
+            - IS
+            - IT
+            - JE
+            - JM
+            - JO
+            - JP
+            - KE
+            - KG
+            - KH
+            - KI
+            - KM
+            - KN
+            - KP
+            - KR
+            - KW
+            - KY
+            - KZ
+            - LA
+            - LB
+            - LC
+            - LI
+            - LK
+            - LR
+            - LS
+            - LT
+            - LU
+            - LV
+            - LY
+            - MA
+            - MC
+            - MD
+            - ME
+            - MF
+            - MG
+            - MH
+            - MK
+            - ML
+            - MM
+            - MN
+            - MO
+            - MP
+            - MQ
+            - MR
+            - MS
+            - MT
+            - MU
+            - MV
+            - MW
+            - MX
+            - MY
+            - MZ
+            - NA
+            - NC
+            - NE
+            - NF
+            - NG
+            - NI
+            - NL
+            - "NO"
+            - NP
+            - NR
+            - NT
+            - NU
+            - NZ
+            - OM
+            - PA
+            - PE
+            - PF
+            - PG
+            - PH
+            - PK
+            - PL
+            - PM
+            - PN
+            - PR
+            - PS
+            - PT
+            - PW
+            - PY
+            - QA
+            - RE
+            - RO
+            - RS
+            - RU
+            - RW
+            - SA
+            - SB
+            - SC
+            - SD
+            - SE
+            - SF
+            - SG
+            - SH
+            - SI
+            - SJ
+            - SK
+            - SL
+            - SM
+            - SN
+            - SO
+            - SR
+            - SS
+            - ST
+            - SU
+            - SV
+            - SX
+            - SY
+            - SZ
+            - TA
+            - TC
+            - TD
+            - TF
+            - TG
+            - TH
+            - TJ
+            - TK
+            - TL
+            - TM
+            - TN
+            - TO
+            - TP
+            - TR
+            - TT
+            - TV
+            - TW
+            - TZ
+            - UA
+            - UG
+            - UK
+            - UM
+            - US
+            - UY
+            - UZ
+            - VA
+            - VC
+            - VE
+            - VG
+            - VI
+            - VN
+            - VU
+            - WF
+            - WS
+            - XI
+            - XU
+            - XK
+            - YE
+            - YT
+            - YU
+            - ZA
+            - ZM
+            - ZR
+            - ZW
+    CompanyResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        currency:
+          type: object
+          properties:
+            numericCode:
+              type: integer
+              format: int32
+            context:
+              type: object
+              properties:
+                providerName:
+                  type: string
+                empty:
+                  type: boolean
+            currencyCode:
+              type: string
+            defaultFractionDigits:
+              type: integer
+              format: int32
+          nullable: true
+        videoUrl:
+          type: string
+          nullable: true
+        country:
+          nullable: true
+          allOf:
+          - $ref: "#/components/schemas/CountryResponse"
+        documents:
+          type: array
+          nullable: true
+          items:
+            $ref: "#/components/schemas/UserEquipmentFileResponse"
+        createdAt:
+          type: string
+          format: date-time
+          nullable: true
+    CountryResponse:
+      type: object
+      properties:
+        code:
+          type: string
+        displayName:
+          type: string
     CreateEmployeeRequest:
       type: object
       properties:
@@ -2007,111 +4461,6 @@ components:
           - ZM
           - ZR
           - ZW
-    EquipmentResponse:
-      type: object
-    Money:
-      type: object
-    TagResponse:
-      type: object
-    UserResponse:
-      type: object
-    ArchiveUserRequest:
-      type: object
-      properties:
-        equipmentArchivizationType:
-          type: string
-          nullable: true
-          enum:
-          - ARCHIVED
-          - GIVEN_AWAY
-    UsersQueryApiRequest:
-      type: object
-      properties:
-        searchPhrase:
-          type: string
-          nullable: true
-        states:
-          uniqueItems: true
-          type: array
-          nullable: true
-          items:
-            type: string
-            enum:
-            - CREATED
-            - ACTIVE
-            - ARCHIVED
-            - DELETED
-            - OFFBOARDING_IN_PROGRESS
-            - OFFBOARDED
-        roles:
-          uniqueItems: true
-          type: array
-          nullable: true
-          items:
-            type: string
-            enum:
-            - EMPLOYEE
-            - COMPANY_ADMIN
-            - TEQUIPY_ADMIN
-            - STORAGE
-            - INTERNAL_ADMIN
-            - API_CLIENT
-            - API_CLIENT_READONLY
-            - AI_AGENT
-            - FINANCE_ADMIN
-        companyId:
-          type: string
-          format: uuid
-          nullable: true
-    CompanyAddressResponse:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-        addressName:
-          type: string
-          nullable: true
-        streetLine1:
-          type: string
-          nullable: true
-        streetLine2:
-          type: string
-          nullable: true
-        postalCode:
-          type: string
-          nullable: true
-        city:
-          type: string
-          nullable: true
-        country:
-          $ref: "#/components/schemas/CountryResponse"
-        countrySubdivisionCode:
-          type: string
-          nullable: true
-        type:
-          type: string
-        contactPersonFullName:
-          type: string
-          nullable: true
-        contactPersonPhone:
-          type: string
-          nullable: true
-        contactPersonEmail:
-          type: string
-          nullable: true
-        supportedCountries:
-          type: array
-          nullable: true
-          items:
-            $ref: "#/components/schemas/CountryResponse"
-    CountryResponse:
-      type: object
-      properties:
-        code:
-          type: string
-        displayName:
-          type: string
     DeliveryAddressResponse:
       type: object
       properties:
@@ -2147,159 +4496,82 @@ components:
           nullable: true
     EquipmentRepairResponse:
       type: object
+    EquipmentResponse:
+      type: object
+    Money:
+      type: object
+    SoftwareProductLicenceResponse:
+      type: object
       properties:
         id:
           type: string
-          nullable: true
-        contactEmail:
+          format: uuid
+        name:
           type: string
           nullable: true
-        requesterEmail:
+        from:
           type: string
+          format: date
           nullable: true
-        deliveryAddress:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/DeliveryAddressResponse"
-        reason:
+        expirationDate:
           type: string
-          nullable: true
-        description:
-          type: string
+          format: date
           nullable: true
         notes:
           type: string
           nullable: true
-        decisionComment:
+    TagResponse:
+      type: object
+    UserEquipmentFileResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        fileUrl:
+          type: string
+    UserEquipmentResponse:
+      type: object
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+        privateEmail:
           type: string
           nullable: true
-        diagnosis:
+        startDate:
           type: string
+          format: date
           nullable: true
-        price:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/Money"
-        pricingSummary:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/PricingSummaryResponse"
-        createdAt:
+        phone:
           type: string
-          format: date-time
-          nullable: true
-        initiatedAt:
-          type: string
-          format: date-time
-          nullable: true
-        scheduledAt:
-          type: string
-          format: date-time
-          nullable: true
-        pickedUpAt:
-          type: string
-          format: date-time
-          nullable: true
-        pickUpRejectedAt:
-          type: string
-          format: date-time
-          nullable: true
-        deliveredAt:
-          type: string
-          format: date-time
-          nullable: true
-        estimatedDeliveredAt:
-          type: string
-          format: date-time
-          nullable: true
-        diagnosedAt:
-          type: string
-          format: date-time
-          nullable: true
-        repairApprovedAt:
-          type: string
-          format: date-time
-          nullable: true
-        repairRejectedAt:
-          type: string
-          format: date-time
-          nullable: true
-        completedAt:
-          type: string
-          format: date-time
-          nullable: true
-        dropOffAgreedAt:
-          type: string
-          format: date-time
-          nullable: true
-        cancelledAt:
-          type: string
-          format: date-time
           nullable: true
         state:
           type: string
           nullable: true
           enum:
-          - SET
-          - INITIATED
-          - DROP_OFF_AGREED
-          - SCHEDULED
-          - PICKED_UP
-          - PICK_UP_REJECTED
-          - DELIVERED
-          - DIAGNOSED
-          - REPAIR_REJECTED
-          - REPAIR_APPROVED
-          - COMPLETED
-          - CANCELLED
+          - CREATED
+          - ACTIVE
+          - ARCHIVED
           - DELETED
-        userEquipment:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/UserEquipmentResponse"
-        user:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/UserResponse"
-        companyAddress:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/CompanyAddressResponse"
-        images:
+          - OFFBOARDING_IN_PROGRESS
+          - OFFBOARDED
+        tags:
+          uniqueItems: true
           type: array
           nullable: true
           items:
-            $ref: "#/components/schemas/UserEquipmentFileResponse"
-    EquipmentWarrantyResponse:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-        name:
-          type: string
-          enum:
-          - APPLE_CARE
-          - APPLE_CARE_PLUS
-        price:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/Money"
-        startAt:
-          type: string
-          format: date-time
-          nullable: true
-    KeyboardLayoutResponse:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-        name:
-          type: string
-        countryCode:
+            $ref: "#/components/schemas/TagResponse"
+        deliveryCountryCodes:
           uniqueItems: true
           type: array
+          nullable: true
           items:
             type: string
             enum:
@@ -2575,15 +4847,125 @@ components:
             - ZM
             - ZR
             - ZW
+        company:
+          nullable: true
+          allOf:
+          - $ref: "#/components/schemas/CompanyResponse"
+        firstName:
+          type: string
+          nullable: true
+        lastName:
+          type: string
+          nullable: true
+        fullName:
+          type: string
+          nullable: true
+        position:
+          type: string
+          nullable: true
+        role:
+          type: string
+          enum:
+          - EMPLOYEE
+          - COMPANY_ADMIN
+          - TEQUIPY_ADMIN
+          - STORAGE
+          - INTERNAL_ADMIN
+          - API_CLIENT
+          - API_CLIENT_READONLY
+          - AI_AGENT
+          - FINANCE_ADMIN
+        address:
+          nullable: true
+          allOf:
+          - $ref: "#/components/schemas/DeliveryAddressResponse"
+        softwareProductLicences:
+          uniqueItems: true
+          type: array
+          nullable: true
+          items:
+            $ref: "#/components/schemas/SoftwareProductLicenceResponse"
+        createdAt:
+          type: string
+          format: date-time
+          nullable: true
+        portalInviteSentAt:
+          type: string
+          format: date-time
+          nullable: true
+        portalInviteState:
+          type: string
+          nullable: true
+          enum:
+          - SIGNED_IN
+          - NOT_SIGNED_IN
+          - EXPIRED
+          - FAILED
+        scheduledArchiveAt:
+          type: string
+          format: date-time
+          nullable: true
+        companyEntityId:
+          type: string
+          format: uuid
+          nullable: true
+    ArchiveUserRequest:
+      type: object
+      properties:
+        equipmentArchivizationType:
+          type: string
+          nullable: true
+          enum:
+          - ARCHIVED
+          - GIVEN_AWAY
+    UsersQueryApiRequest:
+      type: object
+      properties:
+        searchPhrase:
+          type: string
+          nullable: true
+        states:
+          uniqueItems: true
+          type: array
+          nullable: true
+          items:
+            type: string
+            enum:
+            - CREATED
+            - ACTIVE
+            - ARCHIVED
+            - DELETED
+            - OFFBOARDING_IN_PROGRESS
+            - OFFBOARDED
+        roles:
+          uniqueItems: true
+          type: array
+          nullable: true
+          items:
+            type: string
+            enum:
+            - EMPLOYEE
+            - COMPANY_ADMIN
+            - TEQUIPY_ADMIN
+            - STORAGE
+            - INTERNAL_ADMIN
+            - API_CLIENT
+            - API_CLIENT_READONLY
+            - AI_AGENT
+            - FINANCE_ADMIN
+        companyId:
+          type: string
+          format: uuid
+          nullable: true
     PageUserResponse:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         pageable:
           $ref: "#/components/schemas/PageableObject"
         first:
@@ -2610,14 +4992,14 @@ components:
     PageableObject:
       type: object
       properties:
+        paged:
+          type: boolean
         pageNumber:
           type: integer
           format: int32
         pageSize:
           type: integer
           format: int32
-        paged:
-          type: boolean
         offset:
           type: integer
           format: int64
@@ -2625,42 +5007,6 @@ components:
           $ref: "#/components/schemas/SortObject"
         unpaged:
           type: boolean
-    PricingItemResponse:
-      type: object
-      properties:
-        type:
-          type: string
-        price:
-          $ref: "#/components/schemas/Money"
-        optional:
-          type: boolean
-          nullable: true
-    PricingSummaryResponse:
-      type: object
-      properties:
-        state:
-          type: string
-          enum:
-          - ESTIMATED
-          - FINAL
-        items:
-          type: array
-          items:
-            $ref: "#/components/schemas/PricingItemResponse"
-        totalPrice:
-          $ref: "#/components/schemas/Money"
-        minTotalPrice:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/Money"
-    ResellerCustomerCompanySimpleResponse:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-        name:
-          type: string
     SortObject:
       type: object
       properties:
@@ -2670,180 +5016,6 @@ components:
           type: boolean
         unsorted:
           type: boolean
-    UserEquipmentDeviceEnrollmentResponse:
-      type: object
-      properties:
-        type:
-          type: string
-          enum:
-          - DEP
-          - WINDOWS_AUTOPILOT_MANUAL
-          - WINDOWS_AUTOPILOT_AUTOMATIC
-          - NONE
-        windowsAutopilot:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/WindowsAutopilotResponse"
-    UserEquipmentFileResponse:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-        name:
-          type: string
-        fileUrl:
-          type: string
-    UserEquipmentHistoryResponse:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-          nullable: true
-        createdAt:
-          type: string
-          format: date-time
-          nullable: true
-        text:
-          type: string
-          nullable: true
-        title:
-          type: string
-          nullable: true
-    UserEquipmentNoteResponse:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-          nullable: true
-        text:
-          type: string
-          nullable: true
-        createdAt:
-          type: string
-          format: date-time
-          nullable: true
-        updatedAt:
-          type: string
-          format: date-time
-          nullable: true
-    UserEquipmentResponse:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-        serialNumber:
-          type: string
-          nullable: true
-        equipment:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/EquipmentResponse"
-        createdAt:
-          type: string
-          format: date-time
-          nullable: true
-        assignedAt:
-          type: string
-          format: date-time
-          nullable: true
-        user:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/UserResponse"
-        history:
-          type: array
-          nullable: true
-          items:
-            $ref: "#/components/schemas/UserEquipmentHistoryResponse"
-        files:
-          type: array
-          nullable: true
-          items:
-            $ref: "#/components/schemas/UserEquipmentFileResponse"
-        notesList:
-          type: array
-          nullable: true
-          items:
-            $ref: "#/components/schemas/UserEquipmentNoteResponse"
-        repairs:
-          type: array
-          nullable: true
-          items:
-            $ref: "#/components/schemas/EquipmentRepairResponse"
-        storage:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/CompanyAddressResponse"
-        equipmentWarranty:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/EquipmentWarrantyResponse"
-        keyboardLayout:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/KeyboardLayoutResponse"
-        deviceEnrollment:
-          nullable: true
-          allOf:
-          - $ref: "#/components/schemas/UserEquipmentDeviceEnrollmentResponse"
-        state:
-          type: string
-          nullable: true
-          enum:
-          - ACTIVE
-          - ARCHIVED
-          - DELETED
-          - OFFBOARDING_IN_PROGRESS
-          - GIVEN_AWAY
-          - LOCKED
-          - SOLD_BACK
-        updatedAt:
-          type: string
-          format: date-time
-          nullable: true
-        abmAssignmentState:
-          type: string
-          nullable: true
-          enum:
-          - ASSIGNED
-          - NOT_ASSIGNED
-          - UNKNOWN
-        resellerCustomerCompany:
-          description: The customer company the equipment is for. Left out for equipment
-            of your own company. Present even when the customer company was deleted
-            after the equipment was created.
-          allOf:
-          - $ref: "#/components/schemas/ResellerCustomerCompanySimpleResponse"
-        new:
-          type: boolean
-    WindowsAutopilotResponse:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-          nullable: true
-        companyId:
-          type: string
-          format: uuid
-          nullable: true
-        tenantId:
-          type: string
-          nullable: true
-        domain:
-          type: string
-          nullable: true
-        adminEmail:
-          type: string
-          nullable: true
-        csvFileUrl:
-          type: string
-          format: uri
-          nullable: true
     UserEquipmentQueryRequest:
       type: object
       properties:
@@ -2920,6 +5092,7 @@ components:
             - OFFBOARDING_IN_PROGRESS
             - GIVEN_AWAY
             - LOCKED
+            - RESERVED
             - SOLD_BACK
         companyAddressIds:
           uniqueItems: true
@@ -3237,15 +5410,362 @@ components:
             format: uuid
         new:
           type: boolean
+    CompanyAddressResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        addressName:
+          type: string
+          nullable: true
+        streetLine1:
+          type: string
+          nullable: true
+        streetLine2:
+          type: string
+          nullable: true
+        postalCode:
+          type: string
+          nullable: true
+        city:
+          type: string
+          nullable: true
+        country:
+          $ref: "#/components/schemas/CountryResponse"
+        countrySubdivisionCode:
+          type: string
+          nullable: true
+        type:
+          type: string
+        contactPersonFullName:
+          type: string
+          nullable: true
+        contactPersonPhone:
+          type: string
+          nullable: true
+        contactPersonEmail:
+          type: string
+          nullable: true
+        supportedCountries:
+          type: array
+          nullable: true
+          items:
+            $ref: "#/components/schemas/CountryResponse"
+    EquipmentWarrantyResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          enum:
+          - APPLE_CARE
+          - APPLE_CARE_PLUS
+        price:
+          nullable: true
+          allOf:
+          - $ref: "#/components/schemas/Money"
+        startAt:
+          type: string
+          format: date-time
+          nullable: true
+    KeyboardLayoutResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        countryCode:
+          uniqueItems: true
+          type: array
+          items:
+            type: string
+            enum:
+            - UNDEFINED
+            - AC
+            - AD
+            - AE
+            - AF
+            - AG
+            - AI
+            - AL
+            - AM
+            - AN
+            - AO
+            - AQ
+            - AR
+            - AS
+            - AT
+            - AU
+            - AW
+            - AX
+            - AZ
+            - BA
+            - BB
+            - BD
+            - BE
+            - BF
+            - BG
+            - BH
+            - BI
+            - BJ
+            - BL
+            - BM
+            - BN
+            - BO
+            - BQ
+            - BR
+            - BS
+            - BT
+            - BU
+            - BV
+            - BW
+            - BY
+            - BZ
+            - CA
+            - CC
+            - CD
+            - CF
+            - CG
+            - CH
+            - CI
+            - CK
+            - CL
+            - CM
+            - CN
+            - CO
+            - CP
+            - CR
+            - CS
+            - CU
+            - CV
+            - CW
+            - CX
+            - CY
+            - CZ
+            - DE
+            - DG
+            - DJ
+            - DK
+            - DM
+            - DO
+            - DZ
+            - EA
+            - EC
+            - EE
+            - EG
+            - EH
+            - ER
+            - ES
+            - ET
+            - EU
+            - EZ
+            - FI
+            - FJ
+            - FK
+            - FM
+            - FO
+            - FR
+            - FX
+            - GA
+            - GB
+            - GD
+            - GE
+            - GF
+            - GG
+            - GH
+            - GI
+            - GL
+            - GM
+            - GN
+            - GP
+            - GQ
+            - GR
+            - GS
+            - GT
+            - GU
+            - GW
+            - GY
+            - HK
+            - HM
+            - HN
+            - HR
+            - HT
+            - HU
+            - IC
+            - ID
+            - IE
+            - IL
+            - IM
+            - IN
+            - IO
+            - IQ
+            - IR
+            - IS
+            - IT
+            - JE
+            - JM
+            - JO
+            - JP
+            - KE
+            - KG
+            - KH
+            - KI
+            - KM
+            - KN
+            - KP
+            - KR
+            - KW
+            - KY
+            - KZ
+            - LA
+            - LB
+            - LC
+            - LI
+            - LK
+            - LR
+            - LS
+            - LT
+            - LU
+            - LV
+            - LY
+            - MA
+            - MC
+            - MD
+            - ME
+            - MF
+            - MG
+            - MH
+            - MK
+            - ML
+            - MM
+            - MN
+            - MO
+            - MP
+            - MQ
+            - MR
+            - MS
+            - MT
+            - MU
+            - MV
+            - MW
+            - MX
+            - MY
+            - MZ
+            - NA
+            - NC
+            - NE
+            - NF
+            - NG
+            - NI
+            - NL
+            - "NO"
+            - NP
+            - NR
+            - NT
+            - NU
+            - NZ
+            - OM
+            - PA
+            - PE
+            - PF
+            - PG
+            - PH
+            - PK
+            - PL
+            - PM
+            - PN
+            - PR
+            - PS
+            - PT
+            - PW
+            - PY
+            - QA
+            - RE
+            - RO
+            - RS
+            - RU
+            - RW
+            - SA
+            - SB
+            - SC
+            - SD
+            - SE
+            - SF
+            - SG
+            - SH
+            - SI
+            - SJ
+            - SK
+            - SL
+            - SM
+            - SN
+            - SO
+            - SR
+            - SS
+            - ST
+            - SU
+            - SV
+            - SX
+            - SY
+            - SZ
+            - TA
+            - TC
+            - TD
+            - TF
+            - TG
+            - TH
+            - TJ
+            - TK
+            - TL
+            - TM
+            - TN
+            - TO
+            - TP
+            - TR
+            - TT
+            - TV
+            - TW
+            - TZ
+            - UA
+            - UG
+            - UK
+            - UM
+            - US
+            - UY
+            - UZ
+            - VA
+            - VC
+            - VE
+            - VG
+            - VI
+            - VN
+            - VU
+            - WF
+            - WS
+            - XI
+            - XU
+            - XK
+            - YE
+            - YT
+            - YU
+            - ZA
+            - ZM
+            - ZR
+            - ZW
     PageUserEquipmentResponse:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         pageable:
           $ref: "#/components/schemas/PageableObject"
         first:
@@ -3269,6 +5789,38 @@ components:
           format: int32
         empty:
           type: boolean
+    ResellerCustomerCompanySimpleResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+    WindowsAutopilotResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          nullable: true
+        companyId:
+          type: string
+          format: uuid
+          nullable: true
+        tenantId:
+          type: string
+          nullable: true
+        domain:
+          type: string
+          nullable: true
+        adminEmail:
+          type: string
+          nullable: true
+        csvFileUrl:
+          type: string
+          format: uri
+          nullable: true
     CompanyAddressDto:
       type: object
       properties:
@@ -3699,6 +6251,285 @@ components:
           maxLength: 70
           minLength: 0
           type: string
+        deliveryCountryCodes:
+          uniqueItems: true
+          type: array
+          nullable: true
+          items:
+            type: string
+            enum:
+            - UNDEFINED
+            - AC
+            - AD
+            - AE
+            - AF
+            - AG
+            - AI
+            - AL
+            - AM
+            - AN
+            - AO
+            - AQ
+            - AR
+            - AS
+            - AT
+            - AU
+            - AW
+            - AX
+            - AZ
+            - BA
+            - BB
+            - BD
+            - BE
+            - BF
+            - BG
+            - BH
+            - BI
+            - BJ
+            - BL
+            - BM
+            - BN
+            - BO
+            - BQ
+            - BR
+            - BS
+            - BT
+            - BU
+            - BV
+            - BW
+            - BY
+            - BZ
+            - CA
+            - CC
+            - CD
+            - CF
+            - CG
+            - CH
+            - CI
+            - CK
+            - CL
+            - CM
+            - CN
+            - CO
+            - CP
+            - CR
+            - CS
+            - CU
+            - CV
+            - CW
+            - CX
+            - CY
+            - CZ
+            - DE
+            - DG
+            - DJ
+            - DK
+            - DM
+            - DO
+            - DZ
+            - EA
+            - EC
+            - EE
+            - EG
+            - EH
+            - ER
+            - ES
+            - ET
+            - EU
+            - EZ
+            - FI
+            - FJ
+            - FK
+            - FM
+            - FO
+            - FR
+            - FX
+            - GA
+            - GB
+            - GD
+            - GE
+            - GF
+            - GG
+            - GH
+            - GI
+            - GL
+            - GM
+            - GN
+            - GP
+            - GQ
+            - GR
+            - GS
+            - GT
+            - GU
+            - GW
+            - GY
+            - HK
+            - HM
+            - HN
+            - HR
+            - HT
+            - HU
+            - IC
+            - ID
+            - IE
+            - IL
+            - IM
+            - IN
+            - IO
+            - IQ
+            - IR
+            - IS
+            - IT
+            - JE
+            - JM
+            - JO
+            - JP
+            - KE
+            - KG
+            - KH
+            - KI
+            - KM
+            - KN
+            - KP
+            - KR
+            - KW
+            - KY
+            - KZ
+            - LA
+            - LB
+            - LC
+            - LI
+            - LK
+            - LR
+            - LS
+            - LT
+            - LU
+            - LV
+            - LY
+            - MA
+            - MC
+            - MD
+            - ME
+            - MF
+            - MG
+            - MH
+            - MK
+            - ML
+            - MM
+            - MN
+            - MO
+            - MP
+            - MQ
+            - MR
+            - MS
+            - MT
+            - MU
+            - MV
+            - MW
+            - MX
+            - MY
+            - MZ
+            - NA
+            - NC
+            - NE
+            - NF
+            - NG
+            - NI
+            - NL
+            - "NO"
+            - NP
+            - NR
+            - NT
+            - NU
+            - NZ
+            - OM
+            - PA
+            - PE
+            - PF
+            - PG
+            - PH
+            - PK
+            - PL
+            - PM
+            - PN
+            - PR
+            - PS
+            - PT
+            - PW
+            - PY
+            - QA
+            - RE
+            - RO
+            - RS
+            - RU
+            - RW
+            - SA
+            - SB
+            - SC
+            - SD
+            - SE
+            - SF
+            - SG
+            - SH
+            - SI
+            - SJ
+            - SK
+            - SL
+            - SM
+            - SN
+            - SO
+            - SR
+            - SS
+            - ST
+            - SU
+            - SV
+            - SX
+            - SY
+            - SZ
+            - TA
+            - TC
+            - TD
+            - TF
+            - TG
+            - TH
+            - TJ
+            - TK
+            - TL
+            - TM
+            - TN
+            - TO
+            - TP
+            - TR
+            - TT
+            - TV
+            - TW
+            - TZ
+            - UA
+            - UG
+            - UK
+            - UM
+            - US
+            - UY
+            - UZ
+            - VA
+            - VC
+            - VE
+            - VG
+            - VI
+            - VN
+            - VU
+            - WF
+            - WS
+            - XI
+            - XU
+            - XK
+            - YE
+            - YT
+            - YU
+            - ZA
+            - ZM
+            - ZR
+            - ZW
     TagUsersRequest:
       type: object
       properties:
@@ -4075,6 +6906,34 @@ components:
         address:
           type: string
           nullable: true
+    PricingItemResponse:
+      type: object
+      properties:
+        type:
+          type: string
+        price:
+          $ref: "#/components/schemas/Money"
+        optional:
+          type: boolean
+          nullable: true
+    PricingSummaryResponse:
+      type: object
+      properties:
+        state:
+          type: string
+          enum:
+          - ESTIMATED
+          - FINAL
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/PricingItemResponse"
+        totalPrice:
+          $ref: "#/components/schemas/Money"
+        minTotalPrice:
+          nullable: true
+          allOf:
+          - $ref: "#/components/schemas/Money"
     EquipmentRepairSimulationParamsRequest:
       type: object
       properties:
@@ -4189,12 +7048,12 @@ components:
     PageEquipmentRepairResponse:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         pageable:
           $ref: "#/components/schemas/PageableObject"
         first:
@@ -4500,6 +7359,13 @@ components:
           - ZW
         userEquipmentIds:
           minItems: 1
+          type: array
+          items:
+            type: string
+            format: uuid
+        includeWipeAndClean:
+          type: boolean
+        sellBackUserEquipmentIds:
           type: array
           items:
             type: string
@@ -5146,6 +8012,8 @@ components:
             to target an existing address.
           allOf:
           - $ref: "#/components/schemas/CompanyAddressRequest"
+        includeWipeAndClean:
+          type: boolean
     EquipmentDeliveryResponse:
       type: object
       properties:
@@ -5195,6 +8063,10 @@ components:
           type: string
           nullable: true
         startDate:
+          type: string
+          format: date
+          nullable: true
+        requestedDeliveryDate:
           type: string
           format: date
           nullable: true
@@ -5261,6 +8133,10 @@ components:
         tequipyEmployeeEmail:
           type: string
           nullable: true
+        operatorId:
+          type: string
+          format: uuid
+          nullable: true
         state:
           type: string
           nullable: true
@@ -5272,6 +8148,8 @@ components:
           - DELIVERY_FAILED
           - DECLINED
           - DELIVERED
+        includeWipeAndClean:
+          type: boolean
         userEquipment:
           type: array
           nullable: true
@@ -5402,12 +8280,12 @@ components:
     PageEquipmentRedeploymentResponse:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         pageable:
           $ref: "#/components/schemas/PageableObject"
         first:
@@ -5481,6 +8359,8 @@ components:
             the nested startDate and tags are ignored.
           allOf:
           - $ref: "#/components/schemas/CreateEmployeeRequest"
+        replaceTags:
+          type: boolean
         contactPersonFullName:
           type: string
           nullable: true
@@ -5517,6 +8397,8 @@ components:
         depRequested:
           type: boolean
         windowsAutopilotRequested:
+          type: boolean
+        preconfigurationRequested:
           type: boolean
         deliveryType:
           type: string
@@ -5735,6 +8617,7 @@ components:
           type: string
         countryCodes:
           type: array
+          nullable: true
           items:
             type: string
         state:
@@ -5793,6 +8676,7 @@ components:
           - INVOICE_PROFORMA
           - COST_INVOICE
           - CREDIT_NOTE
+          - WAREHOUSE_ISSUE
         url:
           type: string
           nullable: true
@@ -5826,10 +8710,12 @@ components:
           - EQUIPMENT_PRECONFIGURATION
           - APP
           - HRIS_INTEGRATION
+          - ITAM_INTEGRATION
           - EQUIPMENT_SELLBACK
           - SELLBACK_BUYER
           - DELIVERY
           - EXPORT_FEE
+          - DEPLOYMENT
         description:
           type: string
           nullable: true
@@ -5879,6 +8765,7 @@ components:
           - INVOICE_PROFORMA
           - COST_INVOICE
           - CREDIT_NOTE
+          - WAREHOUSE_ISSUE
         invoiceRef:
           type: string
           description: use documents
@@ -6060,6 +8947,10 @@ components:
           nullable: true
           allOf:
           - $ref: "#/components/schemas/DeviceEnrollmentResponse"
+        reservedUserEquipment:
+          nullable: true
+          allOf:
+          - $ref: "#/components/schemas/ReservedUserEquipmentResponse"
     OrderResponse:
       type: object
       properties:
@@ -6239,6 +9130,13 @@ components:
           type: string
           format: date-time
           nullable: true
+        lastSeenByOperatorAt:
+          type: string
+          format: date-time
+          nullable: true
+        lastSeenByOperatorName:
+          type: string
+          nullable: true
         cancelledAt:
           type: string
           format: date-time
@@ -6303,6 +9201,14 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/OrderCommentResponse"
+        preconfigurationPrice:
+          nullable: true
+          allOf:
+          - $ref: "#/components/schemas/Money"
+        redeploymentProposalDeadline:
+          type: string
+          format: date-time
+          nullable: true
     PaymentDetailsResponse:
       type: object
       properties:
@@ -6375,6 +9281,17 @@ components:
         countrySubdivisionCode:
           type: string
           nullable: true
+    ReservedUserEquipmentResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        serialNumber:
+          type: string
+          nullable: true
+        new:
+          type: boolean
     RoutingAccountDetails:
       type: object
       allOf:
@@ -6531,12 +9448,12 @@ components:
     PageOrderResponse:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         pageable:
           $ref: "#/components/schemas/PageableObject"
         first:
@@ -6615,6 +9532,10 @@ components:
           type: string
           format: date-time
           nullable: true
+        includeWipeAndClean:
+          type: boolean
+        equipmentPackagingRequested:
+          type: boolean
         chargerReplacementAllowed:
           type: boolean
     OffboardingEquipmentResponse:
@@ -6703,7 +9624,19 @@ components:
           type: string
           format: date-time
           nullable: true
+        employeeRespondedAt:
+          type: string
+          format: date-time
+          nullable: true
         materialsSentAt:
+          type: string
+          format: date-time
+          nullable: true
+        materialsReceivedAt:
+          type: string
+          format: date-time
+          nullable: true
+        materialsDeliveryFailedAt:
           type: string
           format: date-time
           nullable: true
@@ -6731,6 +9664,10 @@ components:
           type: string
           format: date-time
           nullable: true
+        deviceDeliveryFailedAt:
+          type: string
+          format: date-time
+          nullable: true
         failedAt:
           type: string
           format: date-time
@@ -6754,6 +9691,7 @@ components:
           - LOST_IN_TRANSIT
           - UNABLE_TO_REACH_EMPLOYEE
           - CANCELLED_BY_USER
+          - INTERNAL_ISSUE
           - OTHER
         firstContactAt:
           type: string
@@ -6770,18 +9708,26 @@ components:
           - FIRST_REMINDER_SENT
           - SECOND_REMINDER_SENT
           - EMPLOYEE_NOT_RESPONDING
+          - EMPLOYEE_RESPONDED
           - MATERIALS_SENT
+          - MATERIALS_RECEIVED
+          - MATERIALS_DELIVERY_FAILED
           - PAUSED
           - READY_FOR_DROPOFF
           - READY_FOR_PICKUP
           - PICKED_UP
           - DEVICE_IN_TRANSIT
           - DEVICE_IN_TEQUIPY_WAREHOUSE
+          - DEVICE_DELIVERY_FAILED
           - PICKUP_FAILED
           - DROPOFF_FAILED
           - COMPLETED
           - CANCELLED
           - DELETED
+        includeWipeAndClean:
+          type: boolean
+        equipmentPackagingRequested:
+          type: boolean
         offboardingEquipments:
           type: array
           nullable: true
@@ -6803,6 +9749,10 @@ components:
           nullable: true
           allOf:
           - $ref: "#/components/schemas/EquipmentDeliveryResponse"
+        materialsDelivery:
+          nullable: true
+          allOf:
+          - $ref: "#/components/schemas/EquipmentDeliveryResponse"
     UserOffboardingSimulationParamsRequest:
       type: object
       properties:
@@ -6817,15 +9767,6 @@ components:
         estimatedCompletedAt:
           type: string
           format: date-time
-          nullable: true
-        deliveryCompany:
-          type: string
-          nullable: true
-        deliveryNumber:
-          type: string
-          nullable: true
-        deliveryUrl:
-          type: string
           nullable: true
         chargerReplacementType:
           type: string
@@ -6888,13 +9829,17 @@ components:
             - FIRST_REMINDER_SENT
             - SECOND_REMINDER_SENT
             - EMPLOYEE_NOT_RESPONDING
+            - EMPLOYEE_RESPONDED
             - MATERIALS_SENT
+            - MATERIALS_RECEIVED
+            - MATERIALS_DELIVERY_FAILED
             - PAUSED
             - READY_FOR_DROPOFF
             - READY_FOR_PICKUP
             - PICKED_UP
             - DEVICE_IN_TRANSIT
             - DEVICE_IN_TEQUIPY_WAREHOUSE
+            - DEVICE_DELIVERY_FAILED
             - PICKUP_FAILED
             - DROPOFF_FAILED
             - COMPLETED
@@ -6911,12 +9856,12 @@ components:
     PageOffboardingResponse:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         pageable:
           $ref: "#/components/schemas/PageableObject"
         first:
@@ -7009,12 +9954,12 @@ components:
     PageInvoiceResponse:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         pageable:
           $ref: "#/components/schemas/PageableObject"
         first:
@@ -7420,6 +10365,8 @@ components:
           type: boolean
         favourite:
           type: boolean
+        preferFavourites:
+          type: boolean
     SpecificationFilterRequest:
       type: object
       properties:
@@ -7435,12 +10382,12 @@ components:
     PageEquipmentResponse:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         pageable:
           $ref: "#/components/schemas/PageableObject"
         first:
@@ -7464,6 +10411,18 @@ components:
           format: int32
         empty:
           type: boolean
+    CreateCompanyDepOrganisationRequest:
+      type: object
+      properties:
+        organisationId:
+          pattern: "^\\d{6,}$"
+          type: string
+        name:
+          type: string
+        resellerCustomerCompanyId:
+          type: string
+          format: uuid
+          nullable: true
     CountryQueryRequest:
       type: object
       properties:
@@ -7497,12 +10456,12 @@ components:
     PageCompanyAddressResponse:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         pageable:
           $ref: "#/components/schemas/PageableObject"
         first:
@@ -7577,6 +10536,10 @@ components:
         notes:
           type: string
           nullable: true
+        includeWipeAndClean:
+          type: boolean
+        equipmentPackagingRequested:
+          type: boolean
         chargerReplacementAllowed:
           type: boolean
     CollectionEquipmentResponse:
@@ -7661,7 +10624,19 @@ components:
           type: string
           format: date-time
           nullable: true
+        employeeRespondedAt:
+          type: string
+          format: date-time
+          nullable: true
         materialsSentAt:
+          type: string
+          format: date-time
+          nullable: true
+        materialsReceivedAt:
+          type: string
+          format: date-time
+          nullable: true
+        materialsDeliveryFailedAt:
           type: string
           format: date-time
           nullable: true
@@ -7686,6 +10661,10 @@ components:
           format: date-time
           nullable: true
         deviceInTequipyWarehouseAt:
+          type: string
+          format: date-time
+          nullable: true
+        deviceDeliveryFailedAt:
           type: string
           format: date-time
           nullable: true
@@ -7716,6 +10695,7 @@ components:
           - LOST_IN_TRANSIT
           - UNABLE_TO_REACH_EMPLOYEE
           - CANCELLED_BY_USER
+          - INTERNAL_ISSUE
           - OTHER
         notes:
           type: string
@@ -7729,17 +10709,25 @@ components:
           - FIRST_REMINDER_SENT
           - SECOND_REMINDER_SENT
           - EMPLOYEE_NOT_RESPONDING
+          - EMPLOYEE_RESPONDED
           - MATERIALS_SENT
+          - MATERIALS_RECEIVED
+          - MATERIALS_DELIVERY_FAILED
           - READY_FOR_DROPOFF
           - READY_FOR_PICKUP
           - PICKED_UP
           - DEVICE_IN_TRANSIT
           - DEVICE_IN_TEQUIPY_WAREHOUSE
+          - DEVICE_DELIVERY_FAILED
           - PICKUP_FAILED
           - DROPOFF_FAILED
           - COMPLETED
           - CANCELLED
           - DELETED
+        includeWipeAndClean:
+          type: boolean
+        equipmentPackagingRequested:
+          type: boolean
         userEquipment:
           type: array
           description: "superseded by collectionEquipments, which also carries the\
@@ -7765,6 +10753,10 @@ components:
           nullable: true
           allOf:
           - $ref: "#/components/schemas/EquipmentDeliveryResponse"
+        materialsDelivery:
+          nullable: true
+          allOf:
+          - $ref: "#/components/schemas/EquipmentDeliveryResponse"
     EquipmentCollectionSimulationParamsRequest:
       type: object
       properties:
@@ -7779,15 +10771,6 @@ components:
         estimatedCompletedAt:
           type: string
           format: date-time
-          nullable: true
-        deliveryCompany:
-          type: string
-          nullable: true
-        deliveryNumber:
-          type: string
-          nullable: true
-        deliveryUrl:
-          type: string
           nullable: true
         chargerReplacementType:
           type: string
@@ -7850,12 +10833,16 @@ components:
             - FIRST_REMINDER_SENT
             - SECOND_REMINDER_SENT
             - EMPLOYEE_NOT_RESPONDING
+            - EMPLOYEE_RESPONDED
             - MATERIALS_SENT
+            - MATERIALS_RECEIVED
+            - MATERIALS_DELIVERY_FAILED
             - READY_FOR_DROPOFF
             - READY_FOR_PICKUP
             - PICKED_UP
             - DEVICE_IN_TRANSIT
             - DEVICE_IN_TEQUIPY_WAREHOUSE
+            - DEVICE_DELIVERY_FAILED
             - PICKUP_FAILED
             - DROPOFF_FAILED
             - COMPLETED
@@ -7894,12 +10881,12 @@ components:
     PageEquipmentCollectionResponse:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         pageable:
           $ref: "#/components/schemas/PageableObject"
         first:
@@ -8037,15 +11024,40 @@ components:
           - MATCHING
           - NO_MATCH_FOR_FILTERS
           - NO_MATCH_IN_COUNTRY
+    DepPartnerResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          nullable: true
+        resellerId:
+          type: string
+        vendorId:
+          type: string
+          format: uuid
+          nullable: true
+        countries:
+          type: array
+          items:
+            $ref: "#/components/schemas/CountryResponse"
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
     PageCompanyEntityResponse:
       type: object
       properties:
-        totalPages:
-          type: integer
-          format: int32
         totalElements:
           type: integer
           format: int64
+        totalPages:
+          type: integer
+          format: int32
         pageable:
           $ref: "#/components/schemas/PageableObject"
         first:
